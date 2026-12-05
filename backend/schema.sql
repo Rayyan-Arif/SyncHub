@@ -58,7 +58,7 @@ CREATE TABLE team(
 
 CREATE TABLE team_membership(
     team_id INT,
-    team_member_id INT
+    team_member_id INT,
     FOREIGN KEY(team_id) REFERENCES team(team_id),
     FOREIGN KEY(team_member_id) REFERENCES users(user_id),
     PRIMARY KEY(team_id, team_member_id)
@@ -72,7 +72,7 @@ CREATE TABLE project(
     start_date DATE DEFAULT NOW(),
     target_completion_date DATE NOT NULL,
     team_id INT NOT NULL,
-    FOREIGN KEY(team_id) REFERENCES team(team_id) ON DELETE CASCADE
+    FOREIGN KEY(team_id) REFERENCES team(team_id) ON DELETE CASCADE,
     CONSTRAINT valid_date CHECK(target_completion_date >= start_date)
 );
 
@@ -100,7 +100,7 @@ CREATE TABLE assigned_tasks(
     status TASK_STATUS DEFAULT 'ASSIGNED',
     FOREIGN KEY(task_id) REFERENCES task(task_id) ON DELETE CASCADE,
     FOREIGN KEY(member_id) REFERENCES users(user_id) ON DELETE CASCADE,
-    PRIMARY KEY(task_id, member_id, assigned_date, assigned_date, due_date)
+    PRIMARY KEY(task_id, member_id, assigned_date, assigned_date, due_date),
     CONSTRAINT due_greater_than_assigned CHECK(due_date >= assigned_date)
 );
 
